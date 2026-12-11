@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แมว AR กับการ์ดไอเท็ม</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-extras@7.2.0/dist/aframe-extras.loaders.min.js"></script>
+  <style>
+    body { margin: 0; font: 1rem system-ui, sans-serif; }
+    .hud { position: fixed; inset: 12px 12px auto; z-index: 3; padding: 12px 16px;
+      border-radius: 12px; color: white; background: #182439eb; pointer-events: none; }
+    h1 { margin: 0 0 6px; font-size: 1.15rem; }
+    p { margin: 4px 0; }
+    .powered { color: #ffe28b; }
+    .sleeping { color: #9ec5ff; }
+  </style>
+</head>
+<body>
+  <header class="hud">
+    <h1>แมว AR กับการ์ดไอเท็ม</h1>
+    <p>
+      แมว <b id="cat-status">ยังไม่พบ</b> ·
+      ไอเท็ม <b id="item-status">ยังไม่พบ</b> ·
+      การ์ดที่ 3 <b id="sleep-status">ยังไม่พบ</b>
+    </p>
+    <p id="message" role="status" aria-live="polite">กำลังเปิดกล้อง…</p>
+  </header>
+
+  <a-scene mindar-image="imageTargetSrc: assets/cat-and-item.mind; maxTrack: 3"
+           color-space="sRGB" renderer="colorManagement: true"
+           vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-assets>
+      <a-asset-item id="cat-model" src="assets/cat.glb"></a-asset-item>
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-light type="ambient" intensity="0.7"></a-light>
+    <a-light type="directional" intensity="1.2" position="0.5 1 1.5"></a-light>
+
+    <!-- targetIndex: 0 การ์ดแมว -->
+    <a-entity id="cat-target" mindar-image-target="targetIndex: 0">
+      <a-entity id="cat-motion">
+        <a-gltf-model id="cat-mesh" src="#cat-model"
+                      position="0 -0.3 0" rotation="0 0 0" scale="0.5 0.5 0.5"
+                      animation-mixer="clip: idle; loop: repeat"></a-gltf-model>
+        <a-ring id="power-ring" visible="false" position="0 0 0.025"
+                radius-inner="0.35" radius-outer="0.41"
+                material="shader: flat; color: #4ee2ff; side: double"></a-ring>
+      </a-entity>
+    </a-entity>
+
+    <!-- targetIndex: 1 การ์ดไอเท็ม -->
+    <a-entity id="item-target" mindar-image-target="targetIndex: 1">
+      <a-octahedron radius="0.12" position="0 0 0.12"
+                    material="shader: flat; color: #ffb547"></a-octahedron>
+    </a-entity>
+
+    <!-- targetIndex: 2 การ์ดที่ 3 (สั่งให้แมวนอน) -->
+    <a-entity id="sleep-target" mindar-image-target="targetIndex: 2">
+      <a-torus radius="0.12" radius-tubular="0.025" position="0 0 0.1"
+               material="shader: flat; color: #9ec5ff"></a-torus>
+    </a-entity>
+  </a-scene>
+
+  <script src="app.js"></script>
+</body>
+</html>
